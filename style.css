@@ -1,0 +1,180 @@
+/* --------- RESET BASIQUE --------- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  color: #222;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* --------- PAGE CV (format A4) --------- */
+.cv-page {
+  width: 210mm;             /* A4 largeur */
+  min-height: 297mm;        /* A4 hauteur */
+  background: #fff;
+  padding: 50px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.12);
+  border-radius: 6px;
+}
+
+/* --------- ENTÊTE --------- */
+.header {
+  border-bottom: 2px solid #333;
+  margin-bottom: 30px;
+  padding-bottom: 10px;
+}
+
+.header h1 {
+  text-transform: uppercase;
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.header p {
+  margin: 5px 0;
+  color: #555;
+  font-weight: 700;
+}
+
+/* --------- LAYOUT COLONNES --------- */
+.container {
+  display: flex;
+  gap: 40px;
+}
+
+.left-col {
+  width: 30%;
+  border-right: 1px solid #eee;
+  padding-right: 20px;
+}
+
+.right-col {
+  width: 70%;
+}
+
+/* --------- PHOTO --------- */
+.photo-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* --------- TITRES DE SECTION --------- */
+h2 {
+  font-size: 18px;
+  text-transform: uppercase;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  margin: 25px 0 12px;
+  color: #333;
+  letter-spacing: 0.5px;
+  border-left: 3px solid #1a2a6c; /* petit accent visuel */
+}
+
+/* Sous-titres “CONTACT”, “Langues”, etc. */
+.section-title {
+  font-weight: bold;
+  text-decoration: underline;
+  margin-top: 18px;
+  display: block;
+  font-size: 15px;
+}
+
+/* --------- TEXTES ET LISTES --------- */
+ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+li {
+  margin-bottom: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+/* Liens */
+a {
+  color: #1a2a6c;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+/* --------- RÉPONSIVE (tablettes & mobiles) --------- */
+@media (max-width: 900px) {
+  body {
+    padding: 20px;
+  }
+  .cv-page {
+    width: 100%;
+    min-height: auto;
+    padding: 24px;
+    border-radius: 0;
+  }
+  .container {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .left-col, .right-col {
+    width: 100%;
+    border-right: none;
+    padding-right: 0;
+  }
+  .photo-container {
+    margin-top: 10px;
+  }
+}
+
+/* --------- IMPRESSION (A4 propre) --------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff !important;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .cv-page {
+    width: auto;
+    min-height: auto;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}
